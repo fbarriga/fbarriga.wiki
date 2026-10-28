@@ -98,6 +98,16 @@ sed -i '/^[[:space:]]*doas-sudo-shim[[:space:]]*$/d' \
     "$P/main/postmarketos-base/APKBUILD"
 ```
 
+### Enable SECCOMP and SYN_COOKIES on the kernel
+```bash
+CONFIG=$(find $W -type f -name 'config-samsung-gtelwifi.armv7' -print -quit)
+
+sed -i \
+  -e 's/^# CONFIG_SECCOMP is not set$/CONFIG_SECCOMP=y/' \
+  -e 's/^# CONFIG_SYN_COOKIES is not set$/CONFIG_SYN_COOKIES=y/' \
+  "$CONFIG"
+```
+
 ### Update the package checksums
 
 ```bash
