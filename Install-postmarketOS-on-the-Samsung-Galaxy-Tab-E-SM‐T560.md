@@ -156,7 +156,7 @@ This ensures that the generated installation includes:
 ## 9. Generate the installation ZIP
 
 ```bash
-pmbootstrap install --android-recovery-zip --add=i3lock,sxmo-surf,badwolf
+pmbootstrap install --android-recovery-zip --add=firefox,sxmo-surf,badwolf
 ```
 
 Enter and confirm the password for your postmarketOS user when prompted.
