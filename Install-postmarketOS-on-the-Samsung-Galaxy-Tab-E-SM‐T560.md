@@ -180,3 +180,45 @@ ssh john@172.16.42.1
 ```
 
 SSH is enabled by default by the installation command used in this guide.
+
+
+## Boot display warning
+
+**Expected behavior**: During boot, the screen will briefly display corrupted or garbled graphics before the desktop appears. This is normal for this device and does not indicate a failed installation. Allow the boot process to continue.
+
+## 11. Troubleshooting
+
+### Force power off
+
+If the tablet freezes or becomes unresponsive, hold **Power + Volume Down** for approximately **15 seconds** to force it to power off.
+
+### Enter the initramfs debug shell
+
+To enter the early boot debug shell:
+
+Power on the tablet.
+
+Immediately hold **Power + Volume Up** for approximately **30 seconds**.
+
+### Connect to the debug shell over USB
+
+The debug shell provides Telnet access through the USB network interface.
+
+1. Connect the tablet to a Linux computer using a USB data cable.
+2. On the Linux computer, check whether the USB network interface is available:
+
+```bash
+ip -br addr
+```
+
+Look for a new network interface (typically `usb0` or `enx...`) with an IP address in the `172.16.42.0/24` subnet.
+
+3. Connect to the tablet:
+
+```bash
+telnet 172.16.42.1
+```
+
+This opens a shell in the initramfs environment, allowing you to inspect logs and diagnose boot failures before the main operating system starts.
+
+**Note**: Telnet access is intended for the early boot debug shell. For a successfully booted system, use SSH as described in Section 10.
