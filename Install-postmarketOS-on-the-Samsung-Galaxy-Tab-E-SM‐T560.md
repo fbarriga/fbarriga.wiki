@@ -139,17 +139,31 @@ Install and pin the historical initramfs package so the newer edge package does 
 pmbootstrap chroot -r -- apk add 'postmarketos-initramfs=3.8.12-r0'
 ```
 
-## 8. Generate the installation ZIP
+## 8. Configure sxmo to prevent device suspend
+
+Create the `sxmo.nosuspend` file in the default user home directory template:
 
 ```bash
-pmbootstrap install --android-recovery-zip
+sudo install -D -m 644 /dev/null \
+    "$R/etc/skel/.cache/sxmo/sxmo.nosuspend"
+```
+
+This ensures that the generated installation includes:
+```
+/home/YOUR_USERNAME/.cache/sxmo/sxmo.nosuspend
+```
+
+## 9. Generate the installation ZIP
+
+```bash
+pmbootstrap install --android-recovery-zip --add=i3lock,sxmo-surf,badwolf
 ```
 
 Enter and confirm the password for your postmarketOS user when prompted.
 
 This generates the recovery installer, including the boot image and root filesystem.
 
-## 9. Install through TWRP
+## 10. Install through TWRP
 
 1. Power off the tablet.
 2. Hold **Volume Up + Home + Power** to boot into TWRP.
@@ -165,7 +179,7 @@ After installation finishes, select **Reboot → System** in TWRP.
 
 **Notes**: the terminal command can exit with an error, check the tablet to see the real outcome, sometimes it install correctly but the command shows an error.
 
-## 10. Connect over SSH through USB
+## 11. Connect over SSH through USB
 
 After postmarketOS has fully booted, connect the tablet to a Linux machine with a USB cable. You can access SSH through the USB network interface at `172.16.42.1`:
 
@@ -186,7 +200,7 @@ SSH is enabled by default by the installation command used in this guide.
 
 **Expected behavior**: During boot, the screen will briefly display corrupted or garbled graphics before the desktop appears. This is normal for this device and does not indicate a failed installation. Allow the boot process to continue.
 
-## 11. Troubleshooting
+## 12. Troubleshooting
 
 ### Force power off
 
