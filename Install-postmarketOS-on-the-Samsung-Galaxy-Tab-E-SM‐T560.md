@@ -305,7 +305,8 @@ def handle(device, code):
             if menu_open():
                 key("Return")
             else:
-                subprocess.Popen(["sxmo_appmenu.sh", "sys"])
+                # Context menu of the focused window
+                subprocess.Popen(["sxmo_appmenu.sh"])
 
     elif device == "sec_touchscreen":
         if code == 254:                 # MENU
