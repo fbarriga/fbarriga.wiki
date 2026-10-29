@@ -33,7 +33,7 @@ Choose these settings when prompted:
 | Kernel | Default kernel for this device |
 | Username | Your preferred username |
 | User interface | `sxmo-de-dwm` |
-| Extra packages | `nano,htop` |
+| Extra packages | Leave empty |
 | Timezone, locale, and keymap | Your preferred values |
 | Other settings | Accept the defaults |
 
